@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>افحص قبل ما توافق: لينك النصب وموافقة المحفظة (بالعربي)</title>
+<meta name="description" content="صفحة عربية عملية: إزاي تعرف لينك نصب، الفرق بين ربط المحفظة والتوقيع، إزاي تقرا نافذة الموافقة، وإزاي تلغي أي إذن قديم على Base.">
+<meta name="theme-color" content="#0052ff">
+<meta property="og:type" content="article">
+<meta property="og:title" content="افحص قبل ما توافق">
+<meta property="og:description" content="أغلب اللي بيتسرق في الكريبتو مش بيتهكّر. بيدوس موافقة. إزاي تفحص قبل ما تدوس.">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230052ff'/><path d='M50 20 L74 29 V52 C74 67 63 76 50 80 C37 76 26 67 26 52 V29 Z' fill='white'/></svg>">
+<style>
+  :root{
+    --ink:#0b0d12; --muted:#5b6472; --line:#e5e8ef; --bg:#ffffff;
+    --panel:#f7f8fb; --blue:#0052ff; --blue-soft:#eef3ff;
+    --warn:#a3231b; --warn-soft:#fdf1f0; --warn-line:#f3cfcb;
+    --ok:#0a6b45; --ok-soft:#eefaf4; --ok-line:#c9ebda;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,"Noto Naskh Arabic","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+    font-size:17px; line-height:1.95;
+  }
+  .wrap{max-width:780px; margin:0 auto; padding:0 20px 80px}
+  a{color:var(--blue); text-decoration:none; border-bottom:1px solid #cddbff}
+  a:hover{border-bottom-color:var(--blue)}
+  h1,h2,h3{line-height:1.4; margin:0 0 12px}
+  h1{font-size:2rem; letter-spacing:-.3px}
+  h2{font-size:1.42rem; margin-top:0}
+  h3{font-size:1.1rem; margin-top:26px}
+  p{margin:0 0 14px}
+  ul,ol{margin:0 0 16px; padding-inline-start:22px}
+  li{margin-bottom:9px}
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.86em; background:var(--panel); border:1px solid var(--line);
+    padding:1px 6px; border-radius:6px; direction:ltr; display:inline-block;
+    max-width:100%; overflow-wrap:anywhere;
+  }
+  .ltr{direction:ltr; unicode-bidi:isolate}
+
+  header{padding:52px 0 34px; border-bottom:1px solid var(--line); margin-bottom:40px}
+  .kicker{display:inline-flex; align-items:center; gap:8px; font-size:.82rem; color:var(--blue);
+    background:var(--blue-soft); border-radius:999px; padding:5px 14px; margin-bottom:18px; font-weight:600}
+  .kicker span{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+  .lead{font-size:1.1rem; color:var(--muted); max-width:60ch}
+  .facts{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
+  .fact{border:1px solid var(--line); border-radius:10px; padding:8px 14px; font-size:.88rem; color:var(--muted); background:#fff}
+  .fact b{color:var(--ink); font-weight:600}
+
+  nav.toc{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px 22px; margin-bottom:46px}
+  nav.toc p{margin:0 0 10px; font-weight:600; font-size:.95rem}
+  nav.toc ol{margin:0; padding-inline-start:20px; font-size:.95rem; columns:2; column-gap:26px}
+  nav.toc li{margin-bottom:4px}
+  nav.toc a{border:none}
+
+  section{margin-bottom:54px; scroll-margin-top:20px}
+  .num{display:inline-block; font-size:.78rem; font-weight:700; color:var(--blue);
+    background:var(--blue-soft); border-radius:8px; padding:2px 9px; margin-bottom:10px}
+  .hr{height:1px; background:var(--line); margin:46px 0}
+
+  .box{border-radius:var(--radius); padding:20px 22px; margin:22px 0; border:1px solid var(--line); background:var(--panel)}
+  .box h3{margin:0 0 8px; font-size:1.02rem}
+  .box p:last-child, .box ul:last-child{margin-bottom:0}
+  .warn{background:var(--warn-soft); border-color:var(--warn-line)}
+  .warn h3{color:var(--warn)}
+  .ok{background:var(--ok-soft); border-color:var(--ok-line)}
+  .ok h3{color:var(--ok)}
+
+  ol.steps{list-style:none; padding:0; counter-reset:s}
+  ol.steps>li{position:relative; padding-inline-start:46px; margin-bottom:22px; counter-increment:s}
+  ol.steps>li::before{
+    content:counter(s); position:absolute; inset-inline-start:0; top:2px;
+    width:30px; height:30px; border-radius:50%; background:var(--blue); color:#fff;
+    font-size:.9rem; font-weight:700; display:flex; align-items:center; justify-content:center;
+    font-family:system-ui,sans-serif;
+  }
+  ol.steps>li b{display:block; margin-bottom:2px}
+
+  .diagram{border:1px solid var(--line); border-radius:var(--radius); padding:22px 18px; margin:26px 0; background:#fff}
+  .diagram .cap{font-size:.84rem; color:var(--muted); text-align:center; margin:14px 0 0}
+  .flow{display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:nowrap}
+  .node{flex:1 1 0; min-width:0; text-align:center; border:1px solid var(--line);
+    border-radius:10px; padding:12px 8px; font-size:.84rem; line-height:1.5; background:var(--panel)}
+  .node b{display:block; font-size:.95rem; margin-bottom:2px}
+  .arrow{color:#9aa3b2; font-size:1.2rem; padding:0 2px}
+  .diagram.risk .node{background:var(--warn-soft); border-color:var(--warn-line)}
+  .diagram.risk .arrow{color:#d79b95}
+
+  .tbl{width:100%; border-collapse:collapse; margin:20px 0; font-size:.94rem}
+  .tbl th,.tbl td{text-align:start; padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+  .tbl th{font-weight:600; background:var(--panel); font-size:.88rem}
+  .tbl td:first-child{white-space:nowrap; font-weight:600}
+  .tbl.wide td:first-child{white-space:normal}
+  .lbl{display:none}
+
+  ul.check{list-style:none; padding:0}
+  ul.check li{display:flex; gap:10px; align-items:flex-start; margin-bottom:12px}
+  ul.check input{margin-top:9px; width:18px; height:18px; accent-color:var(--blue); flex:none}
+
+  .tag{display:inline-block; font-size:.76rem; font-weight:700; padding:2px 8px; border-radius:6px; background:var(--warn-soft); color:var(--warn); margin-inline-end:6px}
+  .tag.ok{background:var(--ok-soft); color:var(--ok)}
+  footer{border-top:1px solid var(--line); padding-top:26px; font-size:.9rem; color:var(--muted)}
+  footer ul{padding-inline-start:20px}
+  .q{border-inline-start:3px solid var(--blue); padding-inline-start:16px; margin:22px 0; color:var(--ink)}
+
+  @media (max-width:600px){
+    body{font-size:16px}
+    h1{font-size:1.65rem}
+    nav.toc ol{columns:1}
+    header{padding-top:36px}
+    .arrow{display:none}
+    .flow{flex-wrap:wrap}
+    .node{flex:1 1 100%}
+    .tbl,.tbl tbody,.tbl tr,.tbl td,.tbl th{display:block; width:100%}
+    .tbl tr:first-child{display:none}
+    .tbl tr{border-bottom:1px solid var(--line); padding:12px 0}
+    .tbl td,.tbl th{border:none; padding:0 0 4px; text-align:start}
+    .tbl td:first-child{color:var(--blue); font-size:.95rem}
+    .tbl.wide .lbl{display:block; font-size:.78rem; font-weight:700; color:var(--muted); margin-bottom:1px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker"><span></span>صفحة فحص · مش نصيحة مالية</div>
+  <h1>افحص قبل ما توافق</h1>
+  <p class="lead">أغلب اللي بيتسرق في الكريبتو مش بيتهكّر. بيدوس "موافقة" على حاجة مش فاهمها. الصفحة دي بتوريك إزاي تفحص اللينك قبل ما تفتحه، وإزاي تقرا نافذة المحفظة قبل ما توافق، وإزاي تلغي أي إذن قديم سايب على محفظتك.</p>
+  <div class="facts">
+    <div class="fact">الوقت: <b>5 دقايق للفحص</b></div>
+    <div class="fact">المطلوب: <b>تليفون أو متصفح</b></div>
+    <div class="fact">إلغاء الموافقة: <b>أقل من سنت على Base</b></div>
+    <div class="fact">آخر تحديث: <b>ديسمبر 2026</b></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="محتويات الصفحة">
+  <p>اللي في الصفحة</p>
+  <ol>
+    <li><a href="#rule">القاعدة اللي بتوقف 90%</a></li>
+    <li><a href="#connect">ربط مش توقيع</a></li>
+    <li><a href="#link">افحص اللينك في 5 ثواني</a></li>
+    <li><a href="#window">اقرا نافذة المحفظة</a></li>
+    <li><a href="#revoke">إزاي تلغي موافقة قديمة</a></li>
+    <li><a href="#tricks">أشهر الحيل</a></li>
+    <li><a href="#drained">لو المحفظة اتسحبت</a></li>
+    <li><a href="#checklist">قائمة تحقق</a></li>
+    <li><a href="#faq">أسئلة بتتكرر</a></li>
+    <li><a href="#sources">المصادر</a></li>
+  </ol>
+</nav>
+
+<section id="rule">
+  <div class="num">01</div>
+  <h2>القاعدة اللي بتوقف 90% من النصب</h2>
+  <p>قاعدتين بس. لو مشيت عليهم، معظم اللي في الصفحة دي هيبقى تفاصيل.</p>
+  <div class="box warn">
+    <h3>1. مفيش حد محتاج كلمات الاسترداد بتاعتك</h3>
+    <p>لا دعم فني، لا مطوّر، لا فريق Base، لا مسابقة، لا موظف منصة، لا "تحديث أمان". اللي بيطلب الـ12 كلمة، أو بيطلب منك تدخلهم في موقع، بياخد المحفظة كلها في ثانية. مفيش استثناء للقاعدة دي.</p>
+  </div>
+  <div class="box warn">
+    <h3>2. مفيش موافقة على حاجة مش فاهمها</h3>
+    <p>الموافقة مش "تسجيل دخول". الموافقة إذن لعقد إنه يسحب عملة من محفظتك، وأحيانًا كل الكمية ولسه من غير حد زمني. المحفظة بتسألك قبل أي سحب، وانت اللي بتوافق. الرفض مجاني، ومش بيكسر حاجة.</p>
+  </div>
+
+  <div class="diagram risk">
+    <div class="flow">
+      <div class="node"><b>رسالة</b>DM أو تعليق</div>
+      <div class="arrow">←</div>
+      <div class="node"><b>لينك</b>موقع شكله مألوف</div>
+      <div class="arrow">←</div>
+      <div class="node"><b>ربط</b>Connect wallet</div>
+      <div class="arrow">←</div>
+      <div class="node"><b>موافقة</b>Approve / Permit</div>
+      <div class="arrow">←</div>
+      <div class="node"><b>سحب</b>الفلوس تخرج</div>
+    </div>
+    <p class="cap">الخطوة الرابعة هي اللي بتسرق، وانت اللي بتدوسها. كل اللي قبلها مجرد تجهيز.</p>
+  </div>
+</section>
+
+<section id="connect">
+  <div class="num">02</div>
+  <h2>ربط المحفظة مش توقيع، والفرق ده هو كل حاجة</h2>
+  <p>أول ما تدوس "Connect"، الموقع بياخد عنوانك. ده عنوان عام، زي رقم حساب: أي حد يقدر يشوفه، ومحدش يقدر يسحب بيه حاجة. الخطر بيبدأ لما المحفظة تطلب منك <b>توقيع</b>. خمس نوافذ هتشوفها، ولكل واحدة معنى مختلف:</p>
+  <table class="tbl wide">
+    <tr><th>اللي بيظهرلك</th><th>معناه</th><th>خطر؟</th></tr>
+    <tr><td>Connect wallet</td><td>الموقع بيعرف عنوانك ويقرا رصيدك.</td><td><span class="tag ok">لأ</span> لو الموقع معروف وانت اللي فتحته.</td></tr>
+    <tr><td>Sign message</td><td>بتثبت إنك صاحب المحفظة. زي تسجيل دخول.</td><td><span class="tag">شوف النص</span> لو النص فيه أرقام أو كلمة approve أو permit، اقفل.</td></tr>
+    <tr><td>Approve / Increase allowance</td><td>إذن لعقد إنه يسحب كمية من عملة معينة من محفظتك.</td><td><span class="tag">أيوه</span> ده اللي بيحصله السحب.</td></tr>
+    <tr><td>Permit / Permit2</td><td>نفس الإذن، بس بتوقيع بدون معاملة وبدون غاز.</td><td><span class="tag">أيوه</span> وأخطر، لأنه شكله "توقيع عادي" ومفيش رسوم تلفت نظرك.</td></tr>
+    <tr><td>setApprovalForAll</td><td>إذن على <b>كل</b> الـNFT في مجموعة معينة، مش واحدة.</td><td><span class="tag">أيوه</span> لو الموقع مش معروف.</td></tr>
+  </table>
+  <p>الفكرة اللي تستاهل تحفظها: <b>الربط بيعرّف، والتوقيع بيمنح.</b> أي موقع بيخليك توقّع قبل ما تشوف حاجة، أو قبل ما تعرف هو بيعمل إيه، هو المشكلة نفسها.</p>
+</section>
+
+<section id="link">
+  <div class="num">03</div>
+  <h2>افحص اللينك في 5 ثواني</h2>
+  <p>مش محتاج تكون خبير. محتاج تبص على جزء واحد من اللينك وتعرف تقرا علامات معينة.</p>
+  <ol class="steps">
+    <li><b>متفتحش لينك جالك في رسالة</b>
+      <p>لا DM، لا تعليق، لا إعلان، لا رسالة "من الدعم". افتح الموقع بنفسك: اكتب اسمه، أو ادخل من رابط محفوظ عندك. وحتى لو اللينك جاي من حد بتثق فيه، حسابه ممكن يكون مخترق. ده وحده بيوقف أغلب الحالات.</p></li>
+    <li><b>بص على الجزء اللي قبل آخر نقطة</b>
+      <p>ده الاسم الحقيقي للموقع. في <code>base.org.claim-rewards.xyz</code> الموقع الحقيقي هو <code>claim-rewards.xyz</code>، وكلمة base.org مجرد طُعم في الأول. وفي <code>base-claim.xyz</code> ده مش Base خالص. الغريب بيبقى في النص، والحقيقي هو اللي قبل آخر نقطة.</p></li>
+    <li><b>دوّر على العلامات دي</b>
+      <p>شرطة في اسم الموقع (<code>base-claim</code>)، كلمة زيادة زي claim أو reward أو verify أو airdrop أو connect أو mint أو bonus، أرقام في آخر الدومين، امتداد رخيص زي <code>.xyz</code> أو <code>.top</code> أو <code>.click</code> أو <code>.icu</code>، أو حروف مشابهة (اللينك اللي بيبدأ بـ <code>xn--</code> ده حروف مش عربية ولا إنجليزية عادية).</p></li>
+    <li><b>لينك مختصر = وجهة مخفية</b>
+      <p>bit.ly و t.co وأمثالهم مش بيوروك فين رايح. لو حد بعتلك واحد، متدوسش؛ اطلب اللينك الأصلي.</p></li>
+    <li><b>افحص الدومين قبل ما تفتح</b>
+      <p>الصق اللينك في <a href="https://transparencyreport.google.com/safe-browsing/search">فحص Google Safe Browsing</a>، وشوف عمر الدومين من <a href="https://rdap.org/">rdap.org</a>. دومين عمره أسبوع وبيتكلم عن توزيع مجاني = اقفل.</p></li>
+    <li><b>أي "تحقق" قبل ما تشوف حاجة = اقفل</b>
+      <p>موقع بيطلب منك تربط المحفظة أو "تتحقق" عشان تشوف محتواه، أو عشان "تستلم" حاجة، هو مش محتاج يوريك حاجة أصلًا. هو محتاج توقيعك بس.</p></li>
+    <li><b>سجّل المواقع اللي بتستخدمها</b>
+      <p>اعمل Bookmark لـ <code>base.org</code> و<code>basescan.org</code> و<code>app.uniswap.org</code> و<code>aerodrome.finance</code> و<code>revoke.cash</code>، وادخل من الـBookmark مش من رسالة.</p></li>
+  </ol>
+  <div class="box">
+    <h3>الفحص مش ضمان</h3>
+    <p>موقع نصب جديد بيبقى "نضيف" ساعات أو أيام قبل ما يتسجّل في قوايم الحظر، وأغلب المواقع اللي بتسحب المحافظ بتشتغل من دومينات لسه محدش اشتكى منها. عشان كده الفحص الحقيقي مش اللينك. الفحص الحقيقي هو <b>نافذة المحفظة</b>. لو النافذة بتطلب إذن سحب وانت مش متأكد، ارفض.</p>
+  </div>
+</section>
+
+<section id="window">
+  <div class="num">04</div>
+  <h2>اقرا نافذة المحفظة قبل ما تدوس</h2>
+  <p>كل محفظة ليها شكل، بس الأسئلة الأربعة دول واحدين في كل المحافظ.</p>
+  <ol class="steps">
+    <li><b>مين اللي بياخد الإذن؟</b>
+      <p>بص على العنوان اللي جنبه اسم الموقع. الإذن بيروح لعقد على الشبكة، مش للموقع. لو العنوان مختلف عن اللي متوقعه، أو مش عارف تقرا الاسم، ارفض.</p></li>
+    <li><b>الكمية كام؟</b>
+      <p>لو مكتوب Unlimited أو Max، يعني الإذن على كل الكمية، ومن غير حد زمني. لو فيه زرار Edit أو "مبلغ مخصص"، حدد الرقم اللي محتاجه فعلًا. أغلب التطبيقات محتاجة الإذن للمبلغ اللي هتستخدمه بس.</p></li>
+    <li><b>على أنهي شبكة؟</b>
+      <p>موافقة على Base مش بتنفع على Ethereum والعكس. لو النافذة بتقول شبكة مش قاصدها، ارفض.</p></li>
+    <li><b>لو مكتوب <span class="ltr">Permit / Permit2</span></b>
+      <p>دي موافقة بدون معاملة وبدون غاز، يعني مفيش أي أثر في المحفظة يقولك "حصل حاجة". اقراها كأنها approve بالحرف. لو مش عارف الموقع، ارفض.</p></li>
+  </ol>
+  <div class="box ok">
+    <h3>الرفض مجاني</h3>
+    <p>لو النافذة مش واضحة، اقفلها. مفيش رسوم على الرفض، ومفيش حاجة بتضيع. أسوأ حاجة هتحصل إنك مش هتستخدم الموقع ده، وده أرخص بكتير من إنك توقّع حاجة مش فاهمها.</p>
+  </div>
+</section>
+
+<section id="revoke">
+  <div class="num">05</div>
+  <h2>إزاي تشوف موافقاتك القديمة وتلغيها</h2>
+  <p>الموافقة مش بتنتهي لوحدها. لو وافقت على موقع من سنة، الإذن لسه موجود لحد ما تلغيه. الفحص بياخد دقيقتين، وكل إلغاء معاملة صغيرة بتكلف أقل من سنت على Base.</p>
+  <ol class="steps">
+    <li><b>افتح revoke.cash من نفسك</b>
+      <p>اكتب <code>revoke.cash/token-approval-checker/base</code> في المتصفح، أو ادخل من الـBookmark. متجيبوش من رسالة ولا من إعلان. الأداة دي مفتوحة المصدر وشغالة من 2019، وبتشتغل مع محافظ كتير.</p></li>
+    <li><b>اربط المحفظة واختار شبكة Base</b>
+      <p>الربط هنا للقراءة الأول: بتشوف قايمة الأذونات اللي على محفظتك.</p></li>
+    <li><b>اقرا كل سطر</b>
+      <p>العقد اللي واخد الإذن، والعملة، والكمية، وآخر مرة استخدمته. أي سطر مش عارف أصحابه، ده اللي بتلغيه.</p></li>
+    <li><b>الغي، وأكّد المعاملة</b>
+      <p>كل إلغاء بيطلعلك معاملة في المحفظة، وبتاخد غاز بسيط. استنى التأكيد، وبعدها السطر بيختفي من القايمة.</p></li>
+    <li><b>فيه بديل رسمي</b>
+      <p><a href="https://basescan.org/tokenapprovalchecker">basescan.org/tokenapprovalchecker</a>: أداة المستكشف نفسه لنفس الشغل.</p></li>
+    <li><b>خليها عادة</b>
+      <p>مرة في الشهر، وبعد أي موقع جديد جربته، وقبل أي مبلغ كبير تحطه في المحفظة.</p></li>
+  </ol>
+  <div class="box warn">
+    <h3>حذاري من "أدوات الإلغاء" التانية</h3>
+    <p>فيه مواقع وبوتات على تليجرام بتقول "هنلغي الموافقات لك" أو "هنفحص محفظتك". دي نفس الحيلة بشكل تاني. الإلغاء بيحصل من محفظتك انت، على أداتين معروفين: revoke.cash أو basescan. مفيش حد بيلغي موافقاتك بالنيابة عنك.</p>
+  </div>
+</section>
+
+<section id="tricks">
+  <div class="num">06</div>
+  <h2>أشهر الحيل، وإزاي تعرفها في ثانية</h2>
+  <p>الأشكال بتتغير كل شهر، والقالب واحد: حاجة تخلّيك تستعجل، ولينك، وطلب توقيع.</p>
+  <table class="tbl wide">
+    <tr><th>الحيلة</th><th>بتبان إزاي</th><th>اللي تعمله</th></tr>
+    <tr><td>دعم فني مزيف</td><td><span class="lbl">بتبان إزاي</span>رسالة DM على X أو تليجرام أو ديسكورد بعد ما تكتب مشكلة، فيها "أنا من فريق الدعم". بيطلب منك تدخل موقع "مزامنة" أو تشارك الشاشة.</td><td><span class="lbl">اللي تعمله</span>الدعم الحقيقي مش بيبعت رسالة أولًا. متشاركش شاشتك، ومتدخلش كلماتك في أي مكان.</td></tr>
+    <tr><td>توزيع مجاني / Claim</td><td><span class="lbl">بتبان إزاي</span>موقع شكله زي صفحة رسمية بيقول عندك مبلغ أو NFT مستني، وبيطلب ربط وتوقيع عشان "تستلم".</td><td><span class="lbl">اللي تعمله</span>مفيش توزيع بيطلب منك توقيع على محفظتك الأساسية. لو مفيش إعلان رسمي من الحساب نفسه، ده نصب.</td></tr>
+    <tr><td>"توزيع Base" الرسمي</td><td><span class="lbl">بتبان إزاي</span>صفحات وحسابات بتتكلم عن "توزيع" أو "إيردروب" لشبكة Base، وبتطلب منك تربط المحفظة عشان "تستلم".</td><td><span class="lbl">اللي تعمله</span>أي حاجة رسمية بتتعلن على base.org ومن حسابات Base نفسها. لو مفيش إعلان هناك، متوافقش على أي حاجة، ومتشاركش المحفظة الأساسية.</td></tr>
+    <tr><td>توكن مزيف في محفظتك</td><td><span class="lbl">بتبان إزاي</span>عملة غريبة بقت في محفظتك من غير ما تشتريها، وبتحاول تبيعها فبتقفل أو بتطلب موافقة.</td><td><span class="lbl">اللي تعمله</span>سيبها. متحاولش تبيعها ومتفتحش الموقع المكتوب في اسمها. بعضها فخ بيمنع البيع وبياخد غاز، وبعضها بيطلب approve.</td></tr>
+    <tr><td>عنوان شبيه (Address poisoning)</td><td><span class="lbl">بتبان إزاي</span>حد بيبعتلك مبلغ صغير جدًا من عنوان أول حروفه وآخره زي عنوان صاحبك، فبيظهر في تاريخ معاملاتك وتنسخه بالغلط.</td><td><span class="lbl">اللي تعمله</span>قبل أي تحويل، خد العنوان من صاحبك نفسه أو من قايمة محفوظة عندك. راجع 6 حروف من الأول و6 من الآخر، ولو مش متأكد ابعت مبلغ تجريبي صغير.</td></tr>
+    <tr><td>NFT مجاني</td><td><span class="lbl">بتبان إزاي</span>NFT بيدخل محفظتك ومعاه لينك "استلم المكافأة" أو "فعّل الأصول".</td><td><span class="lbl">اللي تعمله</span>متفتحش اللينك. الـNFT نفسه مش خطر؛ اللينك هو الخطر.</td></tr>
+    <tr><td>وظيفة أو مهمة مدفوعة</td><td><span class="lbl">بتبان إزاي</span>"شغل أونلاين" بيطلب منك تودع مبلغ "تفعيل" أو "تأمين"، أو تشتري حاجة الأول، أو تدخل محفظتك على موقع الشركة.</td><td><span class="lbl">اللي تعمله</span>شغل حقيقي مش بياخد منك فلوس قبل ما يدفعلك. لو الدفع مشروط بإيداع، ده نصب.</td></tr>
+    <tr><td>استثمار بأرباح يومية</td><td><span class="lbl">بتبان إزاي</span>حد بيكلمك أسابيع، بيوريك شاشة فيها أرباح بتزيد، وبيخليك تجرب تسحب مبلغ صغير بينجح.</td><td><span class="lbl">اللي تعمله</span>الأرقام دي على شاشة موقع هو اللي بيعمله. جرب تسحب كل حاجة مرة واحدة. لو مش قادر، الفلوس مش موجودة.</td></tr>
+    <tr><td>"هنسترجع فلوسك"</td><td><span class="lbl">بتبان إزاي</span>بعد ما تتسرق، حد بيعرض عليك استرجاع مقابل رسوم أو "gas".</td><td><span class="lbl">اللي تعمله</span>ده نصب تاني فوق الأول. محدش يقدر يرجع معاملة بلوكشين، وأي حد بيقول غير كده بياخد آخر حاجة معاك.</td></tr>
+    <tr><td>لينك في التعليقات</td><td><span class="lbl">بتبان إزاي</span>تحت بوست رسمي من مشروع كبير، تعليق فيه لينك "نسخة تانية" أو "الموقع الجديد".</td><td><span class="lbl">اللي تعمله</span>الحساب الرسمي بيتفتح من البروفايل نفسه، واللينك بيتفتح من الـBookmark. التعليقات مش مصدر.</td></tr>
+    <tr><td>إعلان ممول باسم المحفظة</td><td><span class="lbl">بتبان إزاي</span>إعلان على جوجل أو X بيطلع أول نتيجة، بيدّي على موقع تحميل أو "تحديث" للمحفظة.</td><td><span class="lbl">اللي تعمله</span>نزّل المحافظ من متجر التطبيقات الرسمي أو من موقع المشروع اللي تعرفه. بص على اسم المطوّر مش على الاسم.</td></tr>
+  </table>
+</section>
+
+<section id="drained">
+  <div class="num">07</div>
+  <h2>لو المحفظة اتسحبت</h2>
+  <p>لو لقيت رصيدك اختفى، أو ظهر توقيع مش عارفه: الترتيب مهم، والوقت مهم. المحافظ اللي اتسرقت بتبقى عليها بوتات بتراقب أي مبلغ يدخلها.</p>
+  <ol class="steps">
+    <li><b>متدفعش فلوس لحد</b>
+      <p>أول حاجة هتجيلك رسايل "استرجاع". كلها نصب. متدفعش، ومتشاركش كلماتك مع أي "خبير".</p></li>
+    <li><b>انقل أي أصل باقي لمحفظة جديدة</b>
+      <p>محفظة جديدة بكلمات استرداد جديدة، مش نفس الكلمات. لو لسه عندك غاز، حوّل بسرعة، البوتات بتسحب في ثواني.</p></li>
+    <li><b>الغي كل الموافقات</b>
+      <p>من <a href="https://revoke.cash/token-approval-checker/base">revoke.cash</a> على Base، ومن الشبكات التانية كمان لو كنت بتستخدمها. المحفظة القديمة تفضل مربوطة، بس من غير أذونات.</p></li>
+    <li><b>اعتبر المحفظة القديمة خلصت</b>
+      <p>لو كلمات الاسترداد اتسربت، المحفظة دي مش آمنة تاني، حتى لو حطيت فيها فلوس تاني، هي هتتسحب. ابدأ واحدة جديدة وانسى القديمة.</p></li>
+    <li><b>بلّغ</b>
+      <p>سجّل الحالة على <a href="https://www.chainabuse.com/">chainabuse.com</a> بعنوان المحفظة اللي خدت فلوسك، وده بيساعد المنصات والمحققين. لو الفلوس اتحولت لعنوان منصة معروفة، بلّغ المنصة فورًا؛ التجميد بيحصل لو البلاغ وصل بسرعة. وفي مصر: بلّغ في مباحث الإنترنت (الإدارة العامة لمكافحة جرائم المعلومات بوزارة الداخلية) بمستنداتك.</p></li>
+    <li><b>أمّن الباقي</b>
+      <p>غيّر كلمات سر الإيميل والحسابات المرتبطة، وامسح أي إضافة متصفح مش عارفها، ولو كنت شاركت شاشتك مع حد اقفل الجهاز وغيّر كل حاجة.</p></li>
+  </ol>
+</section>
+
+<section id="checklist">
+  <div class="num">08</div>
+  <h2>قائمة تحقق قبل أي موافقة</h2>
+  <p>سبع أسئلة. لو واحدة منهم مش واضحة، متوافقش.</p>
+  <ul class="check">
+    <li><input type="checkbox" id="c1"><label for="c1">أنا فاتح الموقع من لينك أنا كتبته أو من Bookmark، مش من رسالة أو تعليق؟</label></li>
+    <li><input type="checkbox" id="c2"><label for="c2">الدومين هو بالظبط اللي متوقعه، مفيش كلمة زيادة، ولا شرطة، ولا امتداد غريب؟</label></li>
+    <li><input type="checkbox" id="c3"><label for="c3">المحفظة اللي مربوطة هي محفظة صغيرة للتجارب، مش اللي فيها مدخراتي؟</label></li>
+    <li><input type="checkbox" id="c4"><label for="c4">فاهم النافذة اللي هتطلع: <span class="ltr">approve / permit / sign</span>؟ ومين اللي بياخد الإذن؟</label></li>
+    <li><input type="checkbox" id="c5"><label for="c5">لو approve: خليت المبلغ محدد مش Unlimited، والشبكة هي اللي قاصدها؟</label></li>
+    <li><input type="checkbox" id="c6"><label for="c6">مفيش حد بيستعجلني، ومفيش "آخر فرصة" ولا "المبلغ هيروح عليك"؟</label></li>
+    <li><input type="checkbox" id="c7"><label for="c7">لو الرفض هيكلّفني فرصة، أنا مستعد أخسرها. الفلوس مش مستعد أخسرها؟</label></li>
+  </ul>
+</section>
+
+<section id="faq">
+  <div class="num">09</div>
+  <h2>أسئلة بتتكرر</h2>
+
+  <h3>يعني كل موافقة خطر؟</h3>
+  <p>لأ. لو الموقع معروف وانت فاتحه بنفسك وبتستخدمه فعلًا، الموافقة جزء طبيعي من الشغل، بس خليها على مبلغ محدد. الخطر في الموافقة على موقع جالك من لينك، أو موافقة Unlimited على حاجة مش محتاجها.</p>
+
+  <h3>الموافقة بتنتهي لوحدها؟</h3>
+  <p>غالبًا لأ. الإذن بيفضل موجود لحد ما تلغيه، أو لحد ما الموقع نفسه يحدد مدة. مفيش "تجديد" ولا "انتهاء صلاحية" تلقائي في معظم الحالات.</p>
+
+  <h3>إلغاء الموافقة بيكلف كام؟</h3>
+  <p>كل إلغاء معاملة على الشبكة، فبيدفع غاز. على Base ده أقل من سنت في المعتاد، وبيتدفع ETH لازم يكون في المحفظة. على Ethereum الرسوم أغلى بكتير.</p>
+
+  <h3>مجرد ما ربطت المحفظة، هل ممكن تتسرق؟</h3>
+  <p>الربط لوحده مش بيسحب. اللي بيسحب هو التوقيع. عشان كده لو ربطت بالغلط على موقع نصب ومفيش نافذة توقيع ظهرت، اطمن بس الغي الربط من المحفظة (Disconnect) وغيّر أي حاجة حساسة كنت كتبتها في الموقع.</p>
+
+  <h3>أنا مبتدئ، إيه أسهل حاجة تحميني؟</h3>
+  <p>محفظة تانية صغيرة. سيب محفظتك الأساسية مربوطة بأقل عدد ممكن من المواقع، وجرب كل حاجة جديدة من المحفظة الصغيرة اللي فيها مبلغ تقدر تخسره. ده بيلغي أغلب الخطر من غير ما تحتاج تفهم كل تفصيلة.</p>
+
+  <h3>الصفحة دي بتتبع مين؟</h3>
+  <p>مفيش جهة. دي صفحة تعليمية على جيت هوب، مفيش فيها إعلانات ولا روابط دعوة ولا تتبع. كل اللينكات في قسم المصادر اتفتحت وقت النشر.</p>
+</section>
+
+<div class="hr"></div>
+
+<section id="sources">
+  <h2>المصادر</h2>
+  <p>كل أداة في الصفحة دي اتفتحت واتأكدت وقت النشر:</p>
+  <ul>
+    <li><a href="https://revoke.cash/token-approval-checker/base">revoke.cash</a>: مراجعة موافقات المحفظة على Base وإلغاؤها. الأداة مفتوحة المصدر على <a href="https://github.com/revokecash/revoke.cash">GitHub</a>.</li>
+    <li><a href="https://basescan.org/tokenapprovalchecker">BaseScan</a>: أداة المستكشف الرسمي لمراجعة الأذونات وإلغائها.</li>
+    <li><a href="https://info.etherscan.com/what-is-address-poisoning/">Etherscan</a>: شرح حيلة العنوان الشبيه وطريقة عملها.</li>
+    <li><a href="https://docs.uniswap.org/contracts/permit2/overview">Uniswap Docs</a>: شرح الموافقات بالتوقيع وبدون غاز.</li>
+    <li><a href="https://transparencyreport.google.com/safe-browsing/search">Google Safe Browsing</a>: فحص حالة موقع قبل فتحه.</li>
+    <li><a href="https://www.chainabuse.com/">Chainabuse</a>: الإبلاغ عن نشاط احتيالي بعنوان المحفظة.</li>
+    <li><a href="https://www.base.org/">base.org</a>: الموقع الرسمي لشبكة Base.</li>
+  </ul>
+  <p style="font-size:.88rem; color:var(--muted)">الصفحة دي تعليمية ومش نصيحة مالية ولا قانونية. الأنواع والنصب بتتغير؛ لو لقيت حاجة اتغيرت أو حيلة جديدة، ابعتلي وأنا بضيفها.</p>
+</section>
+
+<div class="hr"></div>
+
+<footer>
+  <p><b>افحص قبل ما توافق</b>: صفحة عربية مجانية. مفيش إعلانات، ومفيش روابط دعوة، ومفيش تتبع.</p>
+  <p>لو نفعك، ابعت اللينك لحد محتاجه.</p>
+</footer>
+
+</div>
+</body>
+</html>
